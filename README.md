@@ -39,6 +39,7 @@ db.authors.insertMany([
 ]);
 ```
 // Створення 10 книг (з масивами)
+```
 db.books.insertMany([
   { title: "Кобзар", author_id: 1, year: 1840, pages: 238, genres: ["поезія", "романтизм"], available: true },
   { title: "Лісова пісня", author_id: 2, year: 1911, pages: 128, genres: ["драма", "феєрія"], available: true },
@@ -51,8 +52,10 @@ db.books.insertMany([
   { title: "Камінний хрест", author_id: 7, year: 1900, pages: 48, genres: ["новела", "реалізм"], available: true },
   { title: "Intermezzo", author_id: 4, year: 1909, pages: 72, genres: ["повість", "імпресіонізм"], available: true }
 ]);
+```
 
 // Створення 10 користувачів (з вкладеними об'єктами)
+```
 db.users.insertMany([
   { username: "ivan", email: "ivan@i.ua", borrowed_books: ["Кобзар"], address: { city: "Київ", zip: 01001 }, status: "active" },
   { username: "maria", email: "maria@i.ua", borrowed_books: ["Лісова пісня"], address: { city: "Луцьк", zip: 43000 }, status: "active" },
@@ -65,6 +68,7 @@ db.users.insertMany([
   { username: "andriy", email: "andriy@i.ua", borrowed_books: ["Intermezzo"], address: { city: "Чернівці", zip: 58000 }, status: "active" },
   { username: "kateryna", email: "kate@i.ua", borrowed_books: [], address: { city: "Тернопіль", zip: 46000 }, status: "suspended" }
 ]);
+```
 Результати вставки:
 https://screenshots/02_insert_authors.png
 https://screenshots/03_insert_books.png
@@ -72,29 +76,34 @@ https://screenshots/04_insert_users.png
 
 Базові CRUD операції:
 
-javascript
+```javascript
 // Пошук
 db.books.find({ available: true, year: { $gt: 1900 } });
-
+```
 // Оновлення
+```
 db.books.updateOne({ title: "Кобзар" }, { $set: { available: false } });
 db.books.updateMany({ year: { $lt: 1900 } }, { $set: { era: "Класика" } });
-
+```
 // Видалення (створення і видалення тимчасового запису)
+```
 db.books.insertOne({ title: "Тимчасова", temp: true });
 db.books.deleteOne({ temp: true });
+```
 https://screenshots/05_crud.png
 
 Створення індексів та перевірка продуктивності:
 
-javascript
+```javascript
 // Створення трьох індексів
 db.books.createIndex({ title: 1 });
 db.books.createIndex({ author_id: 1, year: -1 });
 db.authors.createIndex({ name: 1 }, { unique: true });
-
+```
 // Перевірка використання індексу
+```
 db.books.find({ title: "Кобзар" }).explain("executionStats");
+```
 https://screenshots/06_indexes.png
 https://screenshots/07_collscan.png
 https://screenshots/08_ixscan.png
@@ -102,16 +111,17 @@ https://screenshots/08_ixscan.png
 3. Складні запити та агрегація (Рівень 2)
 Складні запити з операторами:
 
-javascript
+```javascript
 db.books.find({ $and: [ { available: true }, { year: { $gt: 1900 } } ] });
 db.books.find({ $or: [ { author_id: 1 }, { author_id: 3 } ] });
 db.books.find({ genres: { $in: ["поезія", "драма"] } });
 db.books.find({ title: { $regex: "^К" } });
+```
 https://screenshots/09_complex_queries.png
 
 Агрегаційний pipeline:
 
-javascript
+```javascript
 db.books.aggregate([
   { $group: { 
       _id: "$author_id", 
@@ -120,11 +130,12 @@ db.books.aggregate([
   } },
   { $sort: { total_books: -1 } } 
 ]);
+```
 https://screenshots/10_aggregation.png
 
 Об'єднання колекцій $lookup та створення View:
 
-javascript
+```javascript
 db.books.aggregate([
   {
     $lookup: {
@@ -137,19 +148,21 @@ db.books.aggregate([
   { $unwind: "$author_info" },
   { $project: { title: 1, "author_info.name": 1, year: 1, _id: 0 } }
 ]);
-
+```
 db.createView("available_books", "books", [
   { $match: { available: true } },
   { $project: { title: 1, year: 1, _id: 0 } }
 ]);
+```
 https://screenshots/11_lookup.png
 https://screenshots/12_view.png
 
 Текстовий пошук:
 
-javascript
+```javascript
 db.books.createIndex({ title: "text", description: "text" }, { default_language: "none" });
 db.books.find({ $text: { $search: "кохання" } });
+```
 https://screenshots/13_text_search.png
 
 4. Валідація, TTL, версіонування та бекап (Рівень 3)
