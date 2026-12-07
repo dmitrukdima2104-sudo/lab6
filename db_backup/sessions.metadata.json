@@ -1,0 +1,1 @@
+{"indexes":[{"v":{"$numberInt":"2"},"key":{"_id":{"$numberInt":"1"}},"name":"_id_"},{"v":{"$numberInt":"2"},"key":{"login_time":{"$numberInt":"1"}},"name":"login_time_1","expireAfterSeconds":{"$numberInt":"3600"}}],"uuid":"a35157cbc53047cfa6ee90911bfe7aa0","collectionName":"sessions","type":"collection"}

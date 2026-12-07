@@ -1,0 +1,1 @@
+{"options":{"viewOn":"books","pipeline":[{"$match":{"available":true}}]},"indexes":[],"collectionName":"available_books","type":"view"}
