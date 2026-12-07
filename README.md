@@ -37,7 +37,7 @@ db.authors.insertMany([
   { _id: 9, name: "Микола Хвильовий", birth_year: 1893, nationality: "український" },
   { _id: 10, name: "Юрій Яновський", birth_year: 1902, nationality: "український" }
 ]);
-
+```
 // Створення 10 книг (з масивами)
 db.books.insertMany([
   { title: "Кобзар", author_id: 1, year: 1840, pages: 238, genres: ["поезія", "романтизм"], available: true },
