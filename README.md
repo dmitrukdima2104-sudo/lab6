@@ -149,6 +149,7 @@ db.books.aggregate([
   { $project: { title: 1, "author_info.name": 1, year: 1, _id: 0 } }
 ]);
 ```
+```
 db.createView("available_books", "books", [
   { $match: { available: true } },
   { $project: { title: 1, year: 1, _id: 0 } }
@@ -168,7 +169,7 @@ https://screenshots/13_text_search.png
 4. Валідація, TTL, версіонування та бекап (Рівень 3)
 Валідація схеми (JSON Schema):
 
-javascript
+```javascript
 db.runCommand({
   collMod: "books",
   validator: {
@@ -181,11 +182,12 @@ db.runCommand({
     }
   }
 });
+```
 https://screenshots/14_validation.png
 
 TTL Індекс та Версіонування:
 
-javascript
+```javascript
 db.sessions.insertOne({ user: "test_user", login_time: new Date() });
 db.sessions.createIndex({ login_time: 1 }, { expireAfterSeconds: 3600 });
 
@@ -193,13 +195,15 @@ db.books.updateOne(
   { title: "Кобзар" },
   { $push: { history: { date: new Date(), action: "Книгу взяли читати", user: "ivan" } } }
 );
+```
 https://screenshots/15_ttl_history.png
 
 Резервне копіювання (у CMD):
 
-cmd
+```cmd
 mongodump --db library --out C:\backup\library_backup
 mongorestore --nsFrom="library.*" --nsTo="library_test.*" C:\backup\library_backup
+```
 https://screenshots/16_mongodump.png
 
 5. Порівняльний аналіз реляційного та документного підходів
